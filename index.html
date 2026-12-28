@@ -103,9 +103,13 @@ dd{font-size:16px;line-height:1.5;color:var(--soft)}
 .tiles>*{aspect-ratio:1;overflow:hidden;display:grid;place-items:center;text-align:center;font:400 clamp(21px,2.05vw,32px)/1 var(--serif);letter-spacing:-.01em}
 
 .brands{background:var(--stone)}
-.brands h2{margin-bottom:clamp(32px,5vw,64px)}
-.brands li{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:6px 32px;align-items:baseline}
-.brands li p{font:400 clamp(27px,3.3vw,50px)/1.12 var(--serif);letter-spacing:-.015em}
+.brands h2{margin-bottom:clamp(28px,4vw,52px)}
+.cloud{display:block;width:100%;max-width:1240px;margin:0 auto;font-family:var(--serif)}
+.cloud text{text-anchor:middle}
+.cloud .a{fill:var(--ink)}.cloud .b{fill:#66523f}.cloud .c{fill:#8a6440}
+.cloud.tall{display:none}
+.via{margin-top:clamp(28px,4vw,52px);color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .exp ol{margin-top:clamp(32px,5vw,64px);border-bottom:1px solid var(--line)}
 .exp li{border-top:1px solid var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,2fr);gap:4px 32px;align-items:baseline}
@@ -152,10 +156,11 @@ footer{margin-top:auto;padding-top:48px;width:100%;color:var(--soft);font-size:1
  .case #x{font-size:18vw}
  .skills>div:last-child{border-left:0;border-top:1px solid var(--line)}
  dl{grid-template-columns:1fr;gap:20px}
- .brands li,.exp li{grid-template-columns:minmax(0,1fr)}
+ .exp li{grid-template-columns:minmax(0,1fr)}
  .about .portrait{order:-1}
 }
 @media(max-width:560px){
+ .cloud.wide{display:none}.cloud.tall{display:block}
  body{font-size:17px}
  nav .x{display:none}
  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -241,11 +246,44 @@ footer{margin-top:auto;padding-top:48px;width:100%;color:var(--soft);font-size:1
 
 <section class="sec brands" id="brands">
   <p class="num rule">03</p><h2 class="big">Brands</h2>
-  <ul>
-    <li><span>At Dentsu Isobar</span><p>Marks &amp; Spencer, Honda BigWing, Niva Bupa, Skore, Eva Girl</p></li>
-    <li><span>At Adani Digital Labs</span><p>Adani Ports, Adani Green Energy, Adani Power, Adani FarmPik, Adani Foundation</p></li>
-    <li><span>At One Source</span><p>AltiFi, FDC Enerzal, CoinSwitch, Rising Health, Triveda</p></li>
-  </ul>
+  <svg class="cloud wide" viewBox="40 60 1122 612" aria-hidden="true">
+    <text class="a" transform="translate(601 380)" y="57" font-size="190" textLength="1089" lengthAdjust="spacingAndGlyphs">Marks &amp; Spencer</text>
+    <text class="b" transform="translate(645 238)" y="38" font-size="128" textLength="673" lengthAdjust="spacingAndGlyphs">Honda BigWing</text>
+    <text class="c" transform="translate(635 538)" y="57" font-size="190" textLength="284" lengthAdjust="spacingAndGlyphs">Tide</text>
+    <text class="c" transform="translate(542 129)" y="34" font-size="112" textLength="680" lengthAdjust="spacingAndGlyphs">Adani Foundation</text>
+    <text class="a" transform="translate(329 497)" y="26" font-size="88" textLength="306" lengthAdjust="spacingAndGlyphs">Niva Bupa</text>
+    <text class="b" transform="translate(937 490)" y="23" font-size="76" textLength="293" lengthAdjust="spacingAndGlyphs">CoinSwitch</text>
+    <text class="b" transform="translate(292 573)" y="18" font-size="60" textLength="404" lengthAdjust="spacingAndGlyphs">Adani Green Energy</text>
+    <text class="a" transform="translate(1029 195) rotate(-90)" y="19" font-size="64" textLength="250" lengthAdjust="spacingAndGlyphs">Adani Ports</text>
+    <text class="c" transform="translate(270 253) rotate(-90)" y="22" font-size="72" textLength="137" lengthAdjust="spacingAndGlyphs">Skore</text>
+    <text class="c" transform="translate(906 558)" y="16" font-size="54" textLength="231" lengthAdjust="spacingAndGlyphs">Adani Power</text>
+    <text class="a" transform="translate(160 260)" y="19" font-size="62" textLength="110" lengthAdjust="spacingAndGlyphs">AltiFi</text>
+    <text class="b" transform="translate(682 637)" y="15" font-size="50" textLength="208" lengthAdjust="spacingAndGlyphs">FDC Enerzal</text>
+    <text class="c" transform="translate(488 638)" y="16" font-size="52" textLength="138" lengthAdjust="spacingAndGlyphs">Eva Girl</text>
+    <text class="a" transform="translate(909 618)" y="14" font-size="48" textLength="217" lengthAdjust="spacingAndGlyphs">Rising Health</text>
+    <text class="b" transform="translate(1094 257) rotate(-90)" y="16" font-size="52" textLength="132" lengthAdjust="spacingAndGlyphs">Triveda</text>
+    <text class="a" transform="translate(280 633)" y="14" font-size="46" textLength="235" lengthAdjust="spacingAndGlyphs">Adani FarmPik</text>
+  </svg>
+  <svg class="cloud tall" viewBox="4 162 680 646" aria-hidden="true">
+    <text class="a" transform="translate(351 501)" y="34" font-size="112" textLength="642" lengthAdjust="spacingAndGlyphs">Marks &amp; Spencer</text>
+    <text class="b" transform="translate(373 401)" y="25" font-size="84" textLength="442" lengthAdjust="spacingAndGlyphs">Honda BigWing</text>
+    <text class="c" transform="translate(349 619)" y="45" font-size="150" textLength="224" lengthAdjust="spacingAndGlyphs">Tide</text>
+    <text class="c" transform="translate(341 324)" y="22" font-size="72" textLength="437" lengthAdjust="spacingAndGlyphs">Adani Foundation</text>
+    <text class="a" transform="translate(342 712)" y="22" font-size="72" textLength="250" lengthAdjust="spacingAndGlyphs">Niva Bupa</text>
+    <text class="b" transform="translate(318 255)" y="18" font-size="60" textLength="231" lengthAdjust="spacingAndGlyphs">CoinSwitch</text>
+    <text class="b" transform="translate(323 777)" y="14" font-size="46" textLength="309" lengthAdjust="spacingAndGlyphs">Adani Green Energy</text>
+    <text class="a" transform="translate(144 623)" y="15" font-size="50" textLength="195" lengthAdjust="spacingAndGlyphs">Adani Ports</text>
+    <text class="c" transform="translate(500 610) rotate(-90)" y="17" font-size="58" textLength="111" lengthAdjust="spacingAndGlyphs">Skore</text>
+    <text class="c" transform="translate(559 657) rotate(-90)" y="14" font-size="46" textLength="197" lengthAdjust="spacingAndGlyphs">Adani Power</text>
+    <text class="a" transform="translate(471 229) rotate(-90)" y="15" font-size="50" textLength="89" lengthAdjust="spacingAndGlyphs">AltiFi</text>
+    <text class="b" transform="translate(318 199)" y="13" font-size="42" textLength="175" lengthAdjust="spacingAndGlyphs">FDC Enerzal</text>
+    <text class="c" transform="translate(529 230) rotate(-90)" y="14" font-size="46" textLength="122" lengthAdjust="spacingAndGlyphs">Eva Girl</text>
+    <text class="a" transform="translate(613 650) rotate(-90)" y="13" font-size="42" textLength="190" lengthAdjust="spacingAndGlyphs">Rising Health</text>
+    <text class="b" transform="translate(142 715) rotate(-90)" y="13" font-size="44" textLength="112" lengthAdjust="spacingAndGlyphs">Triveda</text>
+    <text class="a" transform="translate(119 569)" y="12" font-size="40" textLength="204" lengthAdjust="spacingAndGlyphs">Adani FarmPik</text>
+  </svg>
+  <ul class="sr"><li>Marks &amp; Spencer</li><li>Honda BigWing</li><li>Tide</li><li>Adani Foundation</li><li>Niva Bupa</li><li>CoinSwitch</li><li>Adani Green Energy</li><li>Adani Ports</li><li>Skore</li><li>Adani Power</li><li>AltiFi</li><li>FDC Enerzal</li><li>Eva Girl</li><li>Rising Health</li><li>Triveda</li><li>Adani FarmPik</li></ul>
+  <p class="via">Through Dentsu Isobar, Adani Digital Labs, One Source and Tide.</p>
 </section>
 
 <section class="sec exp" id="experience">
