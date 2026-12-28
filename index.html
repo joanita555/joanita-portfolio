@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Jost:wght@400;500&display=swap">
 <style>
-:root{color-scheme:light;--paper:#f4eee5;--stone:#e4d9ca;--clay:#b5936c;--brown:#2e1c13;--ink:#2a1a12;--soft:#66523f;--line:#2a1a1238;
+:root{color-scheme:light;--paper:#f4eee5;--stone:#e4d9ca;--clay:#b5936c;--brown:#2e1c13;--ink:#2a1a12;--soft:#66523f;--terra:#a94c2a;--line:#2a1a1238;
 --serif:"Instrument Serif","Bodoni 72",Didot,Georgia,serif;--pad:max(6vw,20px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
@@ -32,7 +32,7 @@ a{color:inherit}
 .cap{font-size:13px;line-height:1.7;letter-spacing:.17em;text-transform:uppercase}
 .rule{display:flex;align-items:center;gap:18px}
 .rule::after{content:"";height:1px;background:currentColor;opacity:.55;width:clamp(60px,12vw,170px)}
-.out{color:transparent;-webkit-text-stroke:1.3px var(--ink)}
+.out{color:transparent;-webkit-text-stroke:1.3px var(--terra)}
 
 nav{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 var(--pad);min-height:56px}
 nav>a{font:400 25px/1 var(--serif);text-decoration:none;padding:10px 0}
@@ -88,11 +88,12 @@ h1{font-size:clamp(90px,11.4vw,210px);line-height:.98;white-space:nowrap;letter-
 .case:nth-of-type(even) .ct{padding-left:var(--pad)}
 .ct h3{font-size:clamp(36px,3.9vw,58px)}
 .ct .cap{color:var(--soft);margin-top:12px}
-.fig{font:400 clamp(74px,10.4vw,164px)/.84 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.fig{color:var(--terra);font:400 clamp(74px,10.4vw,164px)/.84 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.out.fig{color:transparent}
 .fig small{display:block;font:400 18px/1.4 Jost,sans-serif;letter-spacing:0;margin-top:16px;-webkit-text-stroke:0;color:var(--ink);white-space:normal}
 .bars{display:grid;gap:8px;font-size:16px}
 .bars div{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:10px}
-.bars i{height:22px;background:var(--clay)}
+.bars i{height:22px;background:var(--terra)}
 .bars div:first-child i{background:#cdb9a0;width:10%}
 dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
 dl div{border-top:1px solid var(--ink);padding-top:12px}
@@ -109,7 +110,7 @@ dd{font-size:16px;line-height:1.5;color:var(--soft)}
 .cloud{display:block;width:100%;max-width:1240px;margin:0 auto;font-family:var(--serif)}
 .cloud text{text-anchor:middle}
 .cloud{overflow:visible}
-.cloud .a{fill:var(--ink)}.cloud .b{fill:#66523f}.cloud .c{fill:#8a6440}
+.cloud .a{fill:var(--ink)}.cloud .b{fill:#66523f}.cloud .c{fill:#8a6440}.cloud .d{fill:var(--terra)}
 .cloud.tall{display:none}
 .via{margin-top:clamp(28px,4vw,52px);color:var(--soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -136,8 +137,8 @@ time{font-size:17px}
 .end figure{min-height:420px;position:relative}
 .end figure img{position:absolute;inset:0;object-position:70% 50%}
 .end p{max-width:40ch}
-.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;background:var(--brown);color:var(--paper);text-decoration:none;font-size:18px;transition:background .2s}
-.btn:hover{background:#5a3b28}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 30px;background:var(--terra);color:var(--paper);text-decoration:none;font-size:18px;transition:background .2s}
+.btn:hover{background:#8a3b1f}
 footer{margin-top:auto;padding-top:48px;width:100%;color:var(--soft);font-size:16px}
 
 @media(max-width:860px){
@@ -244,7 +245,7 @@ footer{margin-top:auto;padding-top:48px;width:100%;color:var(--soft);font-size:1
 <section class="sec mood">
   <div><h2>Four more that won awards</h2><p>All from my time at Dentsu Isobar.</p></div>
   <ul class="tiles">
-    <li style="background:var(--stone)">#Rethink</li><li aria-hidden="true"><img src="img/linen.jpg" alt="" loading="lazy"></li><li style="background:var(--clay)">#BraFit</li><li aria-hidden="true"><img src="img/stones.jpg" alt="" loading="lazy"></li>
+    <li style="background:var(--stone)">#Rethink</li><li aria-hidden="true"><img src="img/linen.jpg" alt="" loading="lazy"></li><li style="background:var(--terra);color:var(--paper)">#BraFit</li><li aria-hidden="true"><img src="img/stones.jpg" alt="" loading="lazy"></li>
     <li aria-hidden="true"><img src="img/arch.jpg" alt="" loading="lazy" style="object-position:0 45%"></li><li style="background:var(--brown);color:var(--paper)">#TrueAdventure</li><li aria-hidden="true"><img src="img/vases.jpg" alt="" loading="lazy"></li><li style="background:#d2bfa6">#YourHighness</li>
   </ul>
 </section>
@@ -253,7 +254,7 @@ footer{margin-top:auto;padding-top:48px;width:100%;color:var(--soft);font-size:1
   <p class="num rule">03</p><h2 class="big">Brands</h2>
   <svg class="cloud wide" viewBox="22 44 1136 834" aria-hidden="true">
     <text class="a" transform="translate(601 470)" y="57" font-size="190" textLength="1089" lengthAdjust="spacingAndGlyphs">Marks &amp; Spencer</text>
-    <text class="c" transform="translate(581 634)" y="57" font-size="190" textLength="284" lengthAdjust="spacingAndGlyphs">Tide</text>
+    <text class="d" transform="translate(581 634)" y="57" font-size="190" textLength="284" lengthAdjust="spacingAndGlyphs">Tide</text>
     <text class="b" transform="translate(660 327)" y="36" font-size="120" textLength="631" lengthAdjust="spacingAndGlyphs">Honda BigWing</text>
     <text class="c" transform="translate(514 207)" y="29" font-size="98" textLength="587" lengthAdjust="spacingAndGlyphs">Embassy of Japan</text>
     <text class="c" transform="translate(636 757)" y="29" font-size="98" textLength="595" lengthAdjust="spacingAndGlyphs">Adani Foundation</text>
@@ -269,14 +270,14 @@ footer{margin-top:auto;padding-top:48px;width:100%;color:var(--soft);font-size:1
     <text class="c" transform="translate(198 674)" y="16" font-size="54" textLength="231" lengthAdjust="spacingAndGlyphs">Adani Power</text>
     <text class="a" transform="translate(1052 306)" y="19" font-size="62" textLength="110" lengthAdjust="spacingAndGlyphs">AltiFi</text>
     <text class="b" transform="translate(173 186) rotate(-90)" y="15" font-size="50" textLength="208" lengthAdjust="spacingAndGlyphs">FDC Enerzal</text>
-    <text class="c" transform="translate(252 736)" y="16" font-size="52" textLength="138" lengthAdjust="spacingAndGlyphs">Eva Girl</text>
+    <text class="d" transform="translate(252 736)" y="16" font-size="52" textLength="138" lengthAdjust="spacingAndGlyphs">Eva Girl</text>
     <text class="a" transform="translate(955 152)" y="14" font-size="48" textLength="217" lengthAdjust="spacingAndGlyphs">Rising Health</text>
     <text class="b" transform="translate(108 223) rotate(-90)" y="16" font-size="52" textLength="132" lengthAdjust="spacingAndGlyphs">Triveda</text>
     <text class="a" transform="translate(276 831)" y="14" font-size="46" textLength="235" lengthAdjust="spacingAndGlyphs">Adani FarmPik</text>
   </svg>
   <svg class="cloud tall" viewBox="22 132 656 918" aria-hidden="true">
     <text class="a" transform="translate(350 600)" y="33" font-size="110" textLength="630" lengthAdjust="spacingAndGlyphs">Marks &amp; Spencer</text>
-    <text class="c" transform="translate(344 484)" y="44" font-size="146" textLength="218" lengthAdjust="spacingAndGlyphs">Tide</text>
+    <text class="d" transform="translate(344 484)" y="44" font-size="146" textLength="218" lengthAdjust="spacingAndGlyphs">Tide</text>
     <text class="b" transform="translate(356 716)" y="25" font-size="82" textLength="431" lengthAdjust="spacingAndGlyphs">Honda BigWing</text>
     <text class="c" transform="translate(394 798)" y="22" font-size="72" textLength="431" lengthAdjust="spacingAndGlyphs">Embassy of Japan</text>
     <text class="c" transform="translate(331 374)" y="22" font-size="72" textLength="437" lengthAdjust="spacingAndGlyphs">Adani Foundation</text>
@@ -292,7 +293,7 @@ footer{margin-top:auto;padding-top:48px;width:100%;color:var(--soft);font-size:1
     <text class="c" transform="translate(85 759) rotate(-90)" y="14" font-size="46" textLength="197" lengthAdjust="spacingAndGlyphs">Adani Power</text>
     <text class="a" transform="translate(519 307)" y="15" font-size="50" textLength="89" lengthAdjust="spacingAndGlyphs">AltiFi</text>
     <text class="b" transform="translate(73 444) rotate(-90)" y="13" font-size="42" textLength="175" lengthAdjust="spacingAndGlyphs">FDC Enerzal</text>
-    <text class="c" transform="translate(565 912) rotate(-90)" y="14" font-size="46" textLength="122" lengthAdjust="spacingAndGlyphs">Eva Girl</text>
+    <text class="d" transform="translate(565 912) rotate(-90)" y="14" font-size="46" textLength="122" lengthAdjust="spacingAndGlyphs">Eva Girl</text>
     <text class="a" transform="translate(643 450) rotate(-90)" y="13" font-size="42" textLength="190" lengthAdjust="spacingAndGlyphs">Rising Health</text>
     <text class="b" transform="translate(166 263) rotate(-90)" y="13" font-size="44" textLength="112" lengthAdjust="spacingAndGlyphs">Triveda</text>
     <text class="a" transform="translate(142 955)" y="13" font-size="42" textLength="214" lengthAdjust="spacingAndGlyphs">Adani FarmPik</text>
