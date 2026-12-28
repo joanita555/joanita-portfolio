@@ -106,6 +106,7 @@ dd{font-size:16px;line-height:1.5;color:var(--soft)}
 .brands h2{margin-bottom:clamp(28px,4vw,52px)}
 .cloud{display:block;width:100%;max-width:1240px;margin:0 auto;font-family:var(--serif)}
 .cloud text{text-anchor:middle}
+.cloud{overflow:visible}
 .cloud .a{fill:var(--ink)}.cloud .b{fill:#66523f}.cloud .c{fill:#8a6440}
 .cloud.tall{display:none}
 .via{margin-top:clamp(28px,4vw,52px);color:var(--soft)}
@@ -324,5 +325,47 @@ footer{margin-top:auto;padding-top:48px;width:100%;color:var(--soft);font-size:1
   <footer>Joanita Maria Toppo, New Delhi, India</footer></div>
   <figure><img src="img/arch.jpg" alt="" loading="lazy"></figure>
 </section>
+<script>
+// Brand cloud: names draw together as the cloud nears the middle of the screen and loosen as it leaves.
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var clouds=[].map.call(document.querySelectorAll('.cloud'),function(el){
+    var b=el.viewBox.baseVal;
+    return{el:el,cx:b.x+b.width/2,cy:b.y+b.height/2,now:null,words:[].map.call(el.querySelectorAll('text'),function(t){
+      var m=t.getAttribute('transform').match(/-?[\d.]+/g).map(Number);
+      return{t:t,x:m[0],y:m[1],r:m[2]||0};
+    })};
+  }),busy=false,last=0;
+  function target(c){
+    var r=c.el.getBoundingClientRect(),h=innerHeight;
+    if(!r.height||r.bottom<-h||r.top>2*h)return null;
+    var d=Math.abs(r.top+r.height/2-h/2)/h,p=Math.min(1,Math.max(0,(d-.15)/.6));
+    return p*p*(3-2*p);
+  }
+  function draw(c){
+    var k=1+.16*c.now,s=1-.3*c.now;
+    c.words.forEach(function(w){
+      w.t.setAttribute('transform','translate('+(c.cx+(w.x-c.cx)*k).toFixed(2)+' '+(c.cy+(w.y-c.cy)*k).toFixed(2)+')'+(w.r?' rotate('+w.r+')':'')+' scale('+s.toFixed(4)+')');
+    });
+  }
+  function frame(now){
+    var e=1-Math.exp(-Math.min(250,last?now-last:16)/110),more=false;
+    busy=false;
+    clouds.forEach(function(c){
+      var g=target(c);
+      if(g===null||g===c.now)return;
+      c.now=c.now===null||Math.abs(g-c.now)<.004?g:c.now+(g-c.now)*e;
+      draw(c);
+      if(c.now!==g)more=true;
+    });
+    last=more?now:0;
+    if(more)wake();
+  }
+  function wake(){if(!busy){busy=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',wake,{passive:true});
+  addEventListener('resize',wake);
+  wake();
+})();
+</script>
 </body>
 </html>
